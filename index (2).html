@@ -1,0 +1,157 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alimar Beliot - Virtual Assistant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+  <!-- Header Section -->
+  <header class="bg-blue-600 text-white py-6">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl font-bold">Alimar Beliot</h1>
+      <p class="text-xl mt-2">Seasoned BPO Professional | Operations Supervisor | Digital Marketing Specialist</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-12">
+    <!-- Hero Section -->
+    <section class="text-center mb-12">
+      <h2 class="text-3xl font-semibold text-gray-800">Welcome to My Virtual Assistant Services</h2>
+      <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">
+        Seasoned BPO professional with over 15 years of industry experience, including 13+ years in leadership as an Operations Supervisor. Proven expertise in team management, performance optimization, and process improvement within high-volume, customer-focused environments. In addition to my strong operational background, I have developed proficiency in social media management, Facebook Ads, Shopify, and data entry, allowing me to contribute to both back-end operations and front-end digital marketing strategies. Known for my adaptability, problem-solving skills, and ability to deliver results under pressure.
+      </p>
+      <a href="#contact" class="mt-6 inline-block bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition">
+        Get in Touch
+      </a>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="mb-12">
+      <h3 class="text-2xl font-semibold text-gray-800 text-center mb-8">Skills</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h4 class="text-xl font-bold text-gray-800">Team Leadership</h4>
+          <p class="text-gray-600 mt-2">Experienced in training, motivating, and managing teams to achieve excellent performance.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h4 class="text-xl font-bold text-gray-800">Social Media & Facebook Ads</h4>
+          <p class="text-gray-600 mt-2">Basic social media management and GHL certified in Facebook Ads for effective digital marketing.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h4 class="text-xl font-bold text-gray-800">Shopify Product Management</h4>
+          <p class="text-gray-600 mt-2">Proficient in managing products on Shopify, including data entry and admin tasks.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h4 class="text-xl font-bold text-gray-800">WordPress Management</h4>
+          <p class="text-gray-600 mt-2">Basic skills in WordPress for website management and updates.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h4 class="text-xl font-bold text-gray-800">Data Entry & Admin Tasks</h4>
+          <p class="text-gray-600 mt-2">Efficient handling of data entry and administrative responsibilities.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience Section -->
+    <section class="mb-12">
+      <h3 class="text-2xl font-semibold text-gray-800 text-center mb-8">Work Experience</h3>
+      <div class="space-y-8">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h4 class="text-xl font-bold text-gray-800">Operations Supervisor - Qualfon Dumaguete (2013-2025)</h4>
+          <p class="text-gray-600 mt-2">Helped train and motivate call center representatives as they answer questions, handle complaints, and provide support for clients. Assisted in hiring and training employees, monitoring representative progress, and coaching them to cultivate the knowledge and skills to provide excellent service to customers.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <h4 class="text-xl font-bold text-gray-800">Customer Service Representative (CSR) - Qualfon Dumaguete (2010-2013)</h4>
+          <p class="text-gray-600 mt-2">Supported customers by providing helpful information, answering questions, and responding to complaints. Front line of support for clients and customers, helping ensure that customers are satisfied with products, services, and features.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="mb-12">
+      <h3 class="text-2xl font-semibold text-gray-800 text-center mb-8">Certifications</h3>
+      <ul class="list-disc list-inside text-gray-600 max-w-2xl mx-auto">
+        <li>Supervisor Academy Program</li>
+        <li>Certified Six Sigma Green Belt</li>
+        <li>Middle Management Program</li>
+      </ul>
+    </section>
+
+    <!-- Education Section -->
+    <section class="mb-12">
+      <h3 class="text-2xl font-semibold text-gray-800 text-center mb-8">Education</h3>
+      <div class="bg-white p-6 rounded-lg shadow-md max-w-2xl mx-auto">
+        <h4 class="text-xl font-bold text-gray-800">Metro Dumaguete College, Dumaguete (2008-2012)</h4>
+        <p class="text-gray-600 mt-2">Mass Communication - Major in Broadcasting</p>
+        <p class="text-gray-600 mt-2">Vocational Course: Computer Hardware Servicing and Call Center Management</p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="text-center">
+      <h3 class="text-2xl font-semibold text-gray-800 mb-6">Contact Me</h3>
+      <p class="text-lg text-gray-600">Ready to simplify your workload? Reach out today!</p>
+      <div class="mt-4 text-gray-800">
+        <p><strong>Name:</strong> Alimar Beliot</p>
+        <p><strong>Phone:</strong> <a href="tel:+639279936274" class="text-blue-600 hover:underline">09279936274</a></p>
+        <p><strong>Email:</strong> <a href="mailto:alimarcampos@gmail.com" class="text-blue-600 hover:underline">alimarcampos@gmail.com</a></p>
+        <p><strong>Location:</strong> Sibulan, Negros Oriental, 6201</p>
+      </div>
+      <div class="mt-6">
+        <a href="mailto:alimarcampos@gmail.com" class="inline-block bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition">
+          Send an Email
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="bg-gray-800 text-white py-6">
+    <div class="container mx-auto px-4 text-center">
+      <p>&copy; 2025 Alimar Beliot. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
